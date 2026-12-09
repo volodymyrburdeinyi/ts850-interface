@@ -48,8 +48,9 @@ wiring.
 
 ## Flashing a release
 
-Download the files from the Releases page and check them with
-`sha256sum -c SHA256SUMS`. Then:
+**The first binary release is not up yet:** it goes on the Releases page
+once its build has been tested on the radio. When it is, download the files
+and check them with `sha256sum -c SHA256SUMS`. Then:
 
 - **Easiest:** copy `ts850-interface-vX.Y.Z.bin` onto the `NOD_H743ZI2` drive
   that appears when the ST-LINK cable is plugged in. The board resets itself
