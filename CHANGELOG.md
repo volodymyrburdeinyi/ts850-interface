@@ -2,7 +2,7 @@
 
 What changed for the operator, per firmware release.
 
-## [Unreleased] — since v1.0.0
+## [1.1.0] — 2026-12-09
 
 ### Added
 - **TCI server on port 40001:**
@@ -13,6 +13,12 @@ What changed for the operator, per firmware release.
   - receive audio runs alongside the USB sound card.
 - **TCI I/Q** at 192 ksps for skimmers and SDR software, alongside Hermes
   (HPSDR Protocol 1) when their rates agree.
+- **A password for the telnet console**, set only from the ST-LINK port
+  (Config → Security). Until one is set, telnet 4534 refuses everyone; a
+  wrong password makes the next attempt wait, doubling up to a minute.
+- **Network services can be switched off** in Config → Network: console,
+  tci, rigctl, status, cwdaemon and panadapter. The setting survives a
+  reboot, and switching off the console from telnet asks first.
 - **The TUI on telnet 4534**, the same screen as the ST-LINK console. The
   newest connection wins, and a client that stops reading is dropped after
   5 s.
@@ -98,7 +104,7 @@ The first release.
   firmware updates.
 
 ### Known problems in this release
-Fixed since, under [Unreleased] above:
+Fixed in 1.1.0:
 - the CAT and WinKeyer serial ports do not appear on Linux;
 - cwdaemon's UDP port is not bound on the device;
 - a client that disconnects while transmitting leaves the box claiming to

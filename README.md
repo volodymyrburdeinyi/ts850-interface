@@ -2,22 +2,26 @@
 
 ![The TS-850S's rear-panel connectors and RF tap go to the box, which serves a PC over USB and Ethernet and can run a WSPR beacon on its own](images/overview.svg)
 
-An interface box for the Kenwood TS-850S. It gives a PC rig control, audio
-both ways, PTT and CW keying over USB and Ethernet, and an SDR panadapter that
-speaks openHPSDR Protocol 1. It also runs a standalone WSPR beacon, keying the
-radio on its own schedule with no PC connected.
+**Give your TS-850 what today's radios have.** Watch the band as a live
+waterfall. Click a CW skimmer spot and hear the radio land on it. Run FT8
+over one network cable. Leave a WSPR beacon putting your call on maps around
+the world while the PC is switched off. And because the box sits on your
+network, you can operate from another room, or from farther away through
+remote-access software of your choice.
 
-The box is a shield on a Nucleo-H743ZI2 and connects to the radio's own
-connectors. Nothing needs a driver on Linux, macOS or Windows, and nothing
-sits between the box and your programs: no virtual audio cables, no virtual
-serial ports, no CAT splitter.
+Your radio keeps what made it worth keeping: its receiver, its filters, its
+sound. The box adds the rest from outside, on the standard rear-panel
+connectors and one plug-in tap, so nothing is cut and nothing is lost. It
+has already worked 9–10 hours of CQ WW CW without a hitch, and you build it
+yourself from the files here.
 
-**The dial stays in step without them.** A TCI client follows the radio both
-ways: turn the knob and the client moves, tune the client and the radio
-moves. An openHPSDR Protocol 1 client (Quisk, SparkSDR on Protocol 1) tunes
-the radio too, but that protocol cannot tell it when the knob moves: after
-a turn of the knob its frequency label stays put, though the waterfall
-always shows the radio's real passband.
+In detail: an interface box for the Kenwood TS-850S, built as a shield on a
+Nucleo-H743ZI2. It gives a PC rig control, audio both ways, PTT and CW
+keying over USB and Ethernet, and an SDR panadapter speaking openHPSDR
+Protocol 1 and TCI. Nothing needs a driver on Linux, macOS or Windows, and
+nothing sits between the box and your programs: no virtual audio cables, no
+virtual serial ports, no CAT splitter. A TCI client and the radio follow
+each other's dial on their own.
 
 ![The shield on the Nucleo-H743ZI2, with the radio cables, the RF coax and Ethernet connected](images/shield_on_nucleo.jpg)
 
@@ -57,8 +61,8 @@ wiring.
 
 ## Flashing a release
 
-**The first binary release is not up yet:** it goes on the Releases page
-once its build has been tested on the radio. When it is, download the files
+Download the files from the
+[Releases page](https://github.com/volodymyrburdeinyi/ts850-interface/releases)
 and check them with `sha256sum -c SHA256SUMS`. Then:
 
 - **Easiest:** copy `ts850-interface-vX.Y.Z.bin` onto the `NOD_H743ZI2` drive
@@ -127,6 +131,11 @@ panadapter, [skimmer-for-linux](https://github.com/OK1BR/skimmer-for-linux)
 (OK1BR's CW skimmer, over TCI), and the contest loggers tlf (rigctl and
 cwdaemon) and Not1MM (rigctl).
 
+**Panadapter over Protocol 1:** the client tunes the radio, but the
+protocol cannot tell it when the knob moves, so after a turn of the knob its
+frequency label stays put. The waterfall always shows the radio's real
+passband. Over TCI the label follows.
+
 **Split:** with WSJT-X's TCI build, set Settings → Radio → Split Operation to
 **Rig**. The box uses the radio's own split, so the dial stays put.
 
@@ -143,6 +152,11 @@ session is told who took it.
 
 Port 4533 is not the console. It prints one page of status and closes, and
 changes nothing.
+
+**Any network service can be switched off** in Config → Network: `console`,
+`tci`, `rigctl`, `status`, `cwdaemon` and `panadapter`. The setting
+survives a reboot. Switching off the console from telnet asks first, since
+it ends your own session; the ST-LINK port can always switch it back on.
 
 ## Status
 
