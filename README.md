@@ -8,7 +8,16 @@ speaks openHPSDR Protocol 1. It also runs a standalone WSPR beacon, keying the
 radio on its own schedule with no PC connected.
 
 The box is a shield on a Nucleo-H743ZI2 and connects to the radio's own
-connectors. Nothing needs a driver on Linux, macOS or Windows.
+connectors. Nothing needs a driver on Linux, macOS or Windows, and nothing
+sits between the box and your programs: no virtual audio cables, no virtual
+serial ports, no CAT splitter.
+
+**The dial stays in step without them.** A TCI client follows the radio both
+ways: turn the knob and the client moves, tune the client and the radio
+moves. An openHPSDR Protocol 1 client (Quisk, SparkSDR on Protocol 1) tunes
+the radio too, but that protocol cannot tell it when the knob moves: after
+a turn of the knob its frequency label stays put, though the waterfall
+always shows the radio's real passband.
 
 ![The shield on the Nucleo-H743ZI2, with the radio cables, the RF coax and Ethernet connected](images/shield_on_nucleo.jpg)
 
