@@ -1,0 +1,18 @@
+(version 1)
+
+# Fab spec, 2026-09: "Відстань між доріжками MIN 0,2" — 0.2 mm between
+# TRACKS. The spec states nothing about pad-to-pad or pad-to-track, and it
+# cannot mean all copper: U3 is an MSOP-10 on 0.5 mm pitch and U9 a UQFN-20 on
+# 0.4 mm pitch, whose own pad gaps are 0.15 mm and below. A house that could
+# not etch 0.15 mm between adjacent features could not make either footprint.
+#
+# So the 0.2 is enforced here only where the spec puts it. Everything else
+# keeps the net class clearance, which is why the pours and the fine-pitch
+# fan-outs are unchanged by this file.
+#
+# Decision A of two; B would have extended 0.2 to track-vs-pad and
+# track-vs-via as well (17 violations instead of 3).
+
+(rule "fab_track_to_track"
+	(constraint clearance (min 0.2mm))
+	(condition "A.Type == 'Track' && B.Type == 'Track'"))

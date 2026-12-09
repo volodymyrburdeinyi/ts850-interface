@@ -1,0 +1,23 @@
+(version 1)
+
+# This board, unlike the shield, can be made in 35 um foil.
+#
+# PCB-Etal: "Товщина міді за замовчуванням 18 мкм. Для фольги 35мкм потрібні
+# зазори не менше 0,235мм і провідники не менше 0,23мм." The shield is barred
+# from 35 um by its own footprints - U3 is an MSOP-10 on 0.5 mm pitch and U9 a
+# UQFN-20 on 0.4 mm, with pad gaps of 0.15 mm and below. The finest thing here
+# is a SOT-23, whose tightest pad gap is 0.40 mm, so 0.235 mm clearance is
+# satisfiable everywhere and the whole board goes to 35 um.
+#
+# That is worth having: the ground pour is the RF return for both stages, and
+# the phantom feed carries the whole supply current up the output coax.
+#
+# Those minima live in tp4_buffer.kicad_pro, so there is no second copy of them
+# here to drift. This file holds only what the project file cannot express.
+
+# The board is 1.6 mm thick because the Taiko Denki TMP jack's legs are formed
+# for it - the catalogue says 1.6t or 1.2t. Above 1.5 mm the fab's minimum
+# plated hole becomes 0.5 mm, which is why no drill on this board is smaller.
+(rule "fab_min_hole_1mm6_board"
+	(constraint hole_size (min 0.5mm))
+	(condition "A.Type == 'Via' || A.Type == 'Pad'"))

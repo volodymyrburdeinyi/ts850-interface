@@ -1,0 +1,319 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "fea5ea59-305b-4d1a-8973-9d8c54ded401")
+	(paper "A4")
+	(title_block
+		(title "TS-850 interface shield")
+		(date "2026-08-20")
+		(rev "A")
+		(company "ts850_cat")
+		(comment 1 "")
+	)
+	(lib_symbols)
+	(text "Sheets are tied together with global labels."
+		(exclude_from_sim no)
+		(at 114.3 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c3419be-5bb9-4e8c-8b8c-abe8282cdf6e")
+	)
+	(text "TS-850 interface shield for Nucleo-H743ZI2"
+		(exclude_from_sim no)
+		(at 114.3 40.64 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "ef77fbdf-730c-43a6-83a8-76734ac4dafc")
+	)
+	(sheet
+		(at 25.4 162.56)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1c3f9f3e-a3d6-4c4c-83f3-e14ec3b7b643")
+		(property "Sheetname" "I/Q converter"
+			(at 25.4 161.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "adc.kicad_sch"
+			(at 25.4 184.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 30.48)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2c89046a-1139-4b4a-805f-f76b0cf8f60c")
+		(property "Sheetname" "HOST — Nucleo-H743ZI2"
+			(at 25.4 29.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "host_nucleo.kicad_sch"
+			(at 25.4 52.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 63.5)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3219aafc-91a9-4aea-89b8-d6efaecf3e02")
+		(property "Sheetname" "Power"
+			(at 25.4 62.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 85.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 96.52)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "428b2925-1cdb-44b3-8645-97e7fe5a1659")
+		(property "Sheetname" "Radio interface"
+			(at 25.4 95.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "radio_if.kicad_sch"
+			(at 25.4 118.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 195.58)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "44cb7fed-f284-4d5a-8b07-c5da96bd58f5")
+		(property "Sheetname" "Radio audio"
+			(at 25.4 194.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 25.4 217.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 129.54)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "70108359-de90-4532-8fd6-04996a351664")
+		(property "Sheetname" "Panadapter front end"
+			(at 25.4 128.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "panadapter.kicad_sch"
+			(at 25.4 151.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ts850_shield"
+				(path "/fea5ea59-305b-4d1a-8973-9d8c54ded401"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

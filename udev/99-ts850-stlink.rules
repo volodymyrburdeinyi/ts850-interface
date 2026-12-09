@@ -1,0 +1,38 @@
+# The Nucleo's on-board ST-LINK V3E, on Linux: flashing without sudo, and a
+# stable name for the console TUI.
+#
+# This is a separate USB device from the box (CN1, not CN13), 0483:374e on
+# the board we have. A firmware update of the ST-LINK can change the PID, so
+# the other STLINK-V3 modes are listed too. 99-ts850-interface.rules covers
+# the box's own cafe:8501.
+#
+#   USB device             -> openocd (`make flash`) as the desktop user
+#   virtual COM port       -> /dev/ts850-console, the TUI at 115200 8N1
+#
+# Install, together with the box's rules:
+#   sudo cp 99-ts850-*.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# Check it took, with only the ST-LINK cable plugged in:
+#   ls -l /dev/ts850-console
+#   openocd -f interface/stlink-dap.cfg -f target/stm32h7x.cfg -c "init; exit"
+#
+# **ModemManager matters here too.** Its probe is AT commands written to every
+# new ttyACM, and the TUI acts on keys without waiting for Enter, so the probe
+# arrives as keystrokes into the console.
+#
+# 0483:3753 has two virtual COM ports, so it gets USB access but no symlink;
+# a single name would point at whichever enumerated last.
+#
+# The NOD_H743ZI2 drive the ST-LINK also presents is left alone. Copying a
+# .bin onto it does flash the board, but `make flash` verifies and is the
+# supported path.
+
+ACTION!="add|change", GOTO="ts850_stlink_end"
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374e|374f|3753|3754", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374e|374f|3754", SYMLINK+="ts850-console", MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3753", MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+LABEL="ts850_stlink_end"

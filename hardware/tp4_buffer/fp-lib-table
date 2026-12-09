@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tp4_buffer")(type "KiCad")(uri "${KIPRJMOD}/tp4_buffer.pretty")(options "")(descr "TMP coax jack and the T1 core pads"))
+)

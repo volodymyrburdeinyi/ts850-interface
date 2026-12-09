@@ -1,0 +1,228 @@
+(footprint "XFMR_FT37-43_Trifilar"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "FT37-43 toroid, trifilar wound: one primary wire and two secondary wires joined into a centre tap. Holes are arranged as the two bundles the winding actually produces rather than in a line, and S1/S2 are placed symmetrically about the centre tap because that pair feeds both halves of the differential Tayloe switch. Drills sized for enamelled wire: 0.5 mm, and 0.7 mm at the centre tap where two wires share a hole.")
+	(tags "transformer toroid FT37-43 trifilar tayloe")
+	(property "Reference" "T"
+		(at 0 -4.826 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "36398cc6-87b7-4cd2-8e32-ad4546f25d34")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "FT37-43"
+		(at 0 8.89 0)
+		(layer "F.Fab")
+		(uuid "f57cb87e-ec68-4a32-9041-f0d5afe82465")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8427cb32-b335-40d3-91c7-3fa7558a6fd5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "17ac2197-6804-429f-8856-4dfe061aa7f8")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.778 -3.81)
+		(end -1.778 6.35)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "65a8c225-a6af-481c-84af-7071d4cd9ef8")
+	)
+	(fp_line
+		(start 1.778 -3.81)
+		(end -1.778 -3.81)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b48e1588-3564-4cb0-93ec-522868e93de9")
+	)
+	(fp_line
+		(start 1.778 6.35)
+		(end -1.778 6.35)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f77060ea-6b7b-4ee4-8d61-f0824be11c57")
+	)
+	(fp_line
+		(start 1.778 6.35)
+		(end 1.778 -3.81)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d5650a25-9542-4049-b20a-8a685eb1bfb0")
+	)
+	(fp_line
+		(start -2.794 -4.064)
+		(end -2.794 6.604)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c18a1c01-2553-4ac1-8134-465435e6b821")
+	)
+	(fp_line
+		(start -2.794 6.604)
+		(end 2.794 6.604)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "a42811e7-28b7-46c9-a798-2e55e2a98b14")
+	)
+	(fp_line
+		(start 2.794 -4.064)
+		(end -2.794 -4.064)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "413325de-fc4d-4cbe-8152-98bf74215927")
+	)
+	(fp_line
+		(start 2.794 -4.064)
+		(end 2.794 6.604)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff124903-48a9-4173-a8d7-2572f3cb1b0e")
+	)
+	(fp_text user "S2"
+		(at -4.798 1.27 0)
+		(layer "F.SilkS")
+		(uuid "5f81f49f-20ec-41fa-b589-b07735ea460f")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "S1"
+		(at -1.016 3.827 180)
+		(layer "F.SilkS")
+		(uuid "c29993df-0870-420e-83ae-88984254057f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "CT"
+		(at 0 0.017 180)
+		(layer "F.SilkS")
+		(uuid "b29f3880-1b50-4e8e-8c74-da5c2075c393")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "S2"
+		(at 1.016 1.27 180)
+		(layer "F.SilkS")
+		(uuid "aebca3b7-4b81-49fd-bb95-632006152982")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 2.54 -2.54)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b3dcbcbf-270c-437a-a8e8-6d422e7446ab")
+	)
+	(pad "2" thru_hole circle
+		(at -2.54 0)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "52e78629-c7ba-49da-9aca-e0509c1752a9")
+	)
+	(pad "3" thru_hole circle
+		(at 2.54 0)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2937a80b-a47f-463d-8875-7a82717aa0fb")
+	)
+	(pad "4" thru_hole circle
+		(at -2.54 2.54)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4b3376a5-2ebe-4421-b2cb-c23ce0a033a5")
+	)
+	(pad "4" thru_hole circle
+		(at 2.54 2.54 90)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "929e2d64-ebc6-48f0-ae54-8e3a9ae715eb")
+	)
+	(pad "5" thru_hole circle
+		(at -2.54 5.08)
+		(size 1.3 1.3)
+		(drill 0.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "781adc87-a31b-472f-8260-ce2e07c78880")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,40 @@
+# Stable names and sane permissions for the TS-850 interface on Linux.
+#
+# The box is one composite USB device, cafe:8501 "TS-850 interface", carrying
+# two CDC ACM ports and the UAC audio function:
+#
+#   interface 0  CAT        -> /dev/ts850-cat
+#   interface 2  WinKeyer   -> /dev/ts850-winkeyer
+#
+# **The console TUI is not here.** It is on USART3 via the Nucleo's ST-LINK
+# virtual COM port, a separate USB device (0483:374e), and these rules do not
+# touch it. With only the ST-LINK cable plugged in, the one
+# /dev/ttyACM0 you see is the TUI, not CAT.
+#
+# Install:
+#   sudo cp 99-ts850-interface.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# Check it took, with the box plugged in:
+#   ls -l /dev/ts850-*
+#
+# **Confirm the interface numbers before trusting the symlinks.** `ATTRS{}`
+# walks up the device tree and matches the first ancestor carrying the
+# attribute, which for a cdc_acm tty is the communication interface -- but that
+# is worth verifying on your kernel rather than assuming:
+#   udevadm info -a -n /dev/ttyACM1 | grep -m2 bInterfaceNumber
+#
+# **ID_MM_DEVICE_IGNORE is not decoration.** ModemManager probes every new
+# ttyACM by sending AT commands at it and holds the port for several seconds
+# after plug. On a CAT port that presents as rig control failing at precisely
+# the moment you plug the radio in and reach for it, then working later for no
+# visible reason. Telling ModemManager to leave this device alone removes a
+# whole class of "it works the second time" reports.
+#
+# TAG+="uaccess" grants the logged-in desktop user access without group
+# changes; GROUP/MODE are the fallback for a headless box, where you want
+#   sudo usermod -aG dialout $USER
+# and a re-login.
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="8501", ATTRS{bInterfaceNumber}=="00", SYMLINK+="ts850-cat", MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="8501", ATTRS{bInterfaceNumber}=="02", SYMLINK+="ts850-winkeyer", MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
