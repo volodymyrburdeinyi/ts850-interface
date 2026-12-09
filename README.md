@@ -111,7 +111,7 @@ rather than a remembered address:
 
 ```sh
 arp -a | grep -i <the box's MAC>
-nc HOST 4533            # one page of status, then the connection closes
+echo show | nc HOST 4533    # one page of status, then the connection closes
 ```
 
 Or give it a fixed address on the console: Config, `dhcp` off, `net-ip`.
@@ -153,8 +153,11 @@ connection. A wrong password makes the next attempt wait, doubling up to a
 minute. One telnet session at a time; a newer login takes over and the old
 session is told who took it.
 
-Port 4533 is not the console. It prints one page of status and closes, and
-changes nothing.
+Port 4533 is not the console: it takes one command, answers, and closes.
+`echo show | nc HOST 4533` prints the status page, and a bare
+`nc HOST 4533` prints the list of commands. It accepts the same commands as
+the console's `:` line, settings included, except the password. It has no
+password of its own, so switch it off (`status`) if you don't use it.
 
 **Any network service can be switched off** in Config → Network: `console`,
 `tci`, `rigctl`, `status`, `cwdaemon` and `panadapter`. The setting
