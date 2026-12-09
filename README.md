@@ -34,27 +34,29 @@ release binaries, and the udev rules. How to build one is in
 | Radio | What it carries |
 |---|---|
 | **ACC-1** (rear, DIN-6) | rig control (CAT), 4800 8N2, already at logic level |
-| **ACC-2** (rear, 13-pin) | receive audio, transmit audio, PTT |
-| **KEY** jack | CW keying |
+| **ACC-2** (rear, 13-pin) | receive audio, transmit audio, PTT; and on two spare pins, the CW key and the radio's 13.8 V to power the box |
+| **KEY** jack | CW keying, only if you skip the ACC-2 mod |
 | **TP4** (inside) | RF for the panadapter, through the `tp4_buffer` board |
 
-Rig control, audio and keying need only the rear panel. The panadapter needs
-the lid off once: TP4 is a small jack Kenwood fitted on the RF board, so the
-buffer plugs in and nothing is soldered to the radio.
+**The recommended way is ACC-2 for everything:** two short wires inside the
+radio put the CW key line and the switched 13.8 V on ACC-2's unused pins.
+Then ACC-1 and ACC-2 are the only cables to the radio, the box needs no
+supply of its own and switches on with the radio, and the front KEY jack
+stays free for a paddle. Without the mod, key through the KEY jack and power
+the box from a 13.8 V supply.
 
-**Power and keying through ACC-2.** Two of ACC-2's unused pins can carry the
-radio's switched 13.8 V and the CW key line. That takes a small internal mod
-to the radio, two wires. With it, ACC-1 and ACC-2 are the only cables to the
-radio, then USB or Ethernet to the PC.
+The panadapter needs the lid off once: TP4 is a small jack Kenwood fitted on
+the RF board, so the buffer plugs in and nothing is soldered to the radio's
+boards.
 
 Two pairs of 0 Ω links on the shield choose:
 
 | Link | Choice |
 |---|---|
-| `R33` (as shipped) | power from the radio over ACC-2; needs the mod |
-| `R32` | power from a 13.8 V supply on `J4`, no mod |
-| `R30` (as shipped) | CW keying on the KEY jack |
-| `R31` | CW keying over ACC-2; needs the mod |
+| `R33` | power from the radio over ACC-2 (with the mod) |
+| `R32` | power from a 13.8 V supply on `J4` (no mod) |
+| `R31` | CW keying over ACC-2 (with the mod) |
+| `R30` | CW keying on the KEY jack (no mod) |
 
 Fit one of each pair, never both. [BUILD.md](BUILD.md) has the mod and the
 wiring.

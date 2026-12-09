@@ -47,10 +47,10 @@ links decide power and keying. Fit **one of each pair, never both**:
 
 | Link | Choice |
 |---|---|
-| `R33` | power from the radio over ACC-2; needs the radio mod below |
-| `R32` | power from a 13.8 V supply on `J4` |
-| `R30` | CW keying on the radio's KEY jack (`J5` pin 1) |
-| `R31` | CW keying over ACC-2 (`J6` pin 10); needs the radio mod |
+| `R33` | power from the radio over ACC-2 (`J6` pin 11), with the mod below: recommended |
+| `R32` | power from a 13.8 V supply on `J4`, without the mod |
+| `R31` | CW keying over ACC-2 (`J6` pin 10), with the mod: recommended |
+| `R30` | CW keying on the radio's KEY jack (`J5` pin 1), without the mod |
 
 **Solder the through-hole parts well, `T1` most of all.** Learned from
 G0UPL: a poor joint on the transformer can significantly worsen I/Q
@@ -145,8 +145,9 @@ and the shield drives them directly.
 
 ## The radio mod: power and keying on ACC-2
 
-Optional, and it is a modification to the radio. ACC-2 pins 1, 2, 7 and 10
-are unused; any two will do. Inside the radio:
+The recommended way to connect, though it is a modification to the radio:
+two wires, nothing cut. ACC-2 pins 1, 2, 7 and 10 are unused; any two will
+do. Inside the radio:
 
 - **Key:** a wire from the middle pin of `SW1` to one spare pin. The box
   then keys through ACC-2 and the front KEY jack stays free for a paddle.
