@@ -11,7 +11,8 @@ remote-access software of your choice.
 
 Your radio keeps what made it worth keeping: its receiver, its filters, its
 sound. The box adds the rest from outside, on the standard rear-panel
-connectors and one plug-in tap, so nothing is cut and nothing is lost. It
+connectors, a plug-in tap and a few wires, so nothing is cut and nothing is
+lost. It
 has already worked 9–10 hours of CQ WW CW without a hitch, and you build it
 yourself from the files here.
 
@@ -45,9 +46,9 @@ supply of its own and switches on with the radio, and the front KEY jack
 stays free for a paddle. Without the mod, key through the KEY jack and power
 the box from a 13.8 V supply.
 
-The panadapter needs the lid off once: TP4 is a small jack Kenwood fitted on
-the RF board, so the buffer plugs in and nothing is soldered to the radio's
-boards.
+The panadapter needs the lid off once. The signal needs no soldering: TP4 is
+a small jack Kenwood fitted on the RF board, and the buffer plugs into it.
+Its power does: one wire from the radio's receive 12 V, next to the tap.
 
 Two pairs of 0 Ω links on the shield choose:
 

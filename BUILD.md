@@ -165,8 +165,8 @@ Only the panadapter needs this, and it is the one step inside the radio.
 
 `TP4` on the RF unit is `CN27`, a small TMP coax jack Kenwood fitted as a
 service port, a Taiko Denki `TMP-J01X-V6`. A `TMP-K01X-A1` plug on a short
-pigtail of thin coax goes into it, and nothing is soldered to the radio's
-board. **Keep that pigtail as short as it will go:** its capacitance sits on
+pigtail of thin coax goes into it, so the signal path needs no soldering;
+the buffer's power wire (below) does. **Keep that pigtail as short as it will go:** its capacitance sits on
 the radio's 5.6 kΩ tap resistor and rolls off the top bands, an estimated
 4 dB at 28 MHz for 2 cm and 7 dB for 5 cm. It turns the radio's high-impedance tap into a 50 Ω output
 for the shield's `J8`.
