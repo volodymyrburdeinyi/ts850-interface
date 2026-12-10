@@ -11,6 +11,8 @@ SOIC parts, a multimeter, and a dummy load for the first transmission.
 | Part | Where |
 |---|---|
 | Nucleo-H743ZI2 | ST distributors |
+| A 40 MHz crystal, for the Nucleo's `X3` | required; see "Two changes to the Nucleo" |
+| A 3 V coin cell, for the Nucleo's `VBAT` | optional; keeps the clock while the box is off |
 | The shield | `hardware/`: gerbers in `manufacturing/`, BOM in `ts850_shield.csv`, placement in `bom/ibom.html` |
 | The TP4 buffer, for the panadapter only | `hardware/tp4_buffer/`, see below |
 | A 6-pin DIN plug (ACC-1), a 13-pin DIN plug (ACC-2), a plug for the KEY jack | for the cables to the radio |
@@ -89,6 +91,31 @@ the Nucleo from `VIN`. With the jumper on E5V, the ST-LINK cable alone no
 longer powers the board: the shield needs its 13.8 V for the console to come
 up.
 
+### Two changes to the Nucleo: a crystal and a clock cell
+
+**Fit a 40 MHz crystal at `X3`.** As shipped, the Nucleo's 8 MHz clock comes
+from the ST-LINK, and `X3` is left empty. The firmware needs a 40 MHz crystal
+there: the CPU and the audio clock to the codec both run from it. Without it,
+the board falls back to its internal RC oscillator, and the audio sample rate
+drifts about 0.5 % off 48 kHz. (The Si5351 does not use it. It has its own
+25 MHz crystal, `Y1`, on the shield.)
+
+- Solder the crystal at `X3`.
+- Close the solder bridges `SB3` and `SB4`, which connect `X3` to the MCU.
+- Open `SB45`, which feeds the ST-LINK's clock into the same pin.
+
+The author's crystal came from an old hard drive and has no load capacitors
+fitted. Against NTP its clock read 24 ppm out, from a measurement that is
+only good to a few hundred ppm.
+
+**Fit a 3 V coin cell on `VBAT`** if you want the clock to keep time while
+the box is off. As shipped, `VBAT` is tied to 3.3 V through the solder
+bridge `SB52`. Open it, then wire the cell's positive to `VBAT` on the
+morpho header, `CN11` pin 33, and its negative to ground. The
+real-time clock runs from the Nucleo's own 32.768 kHz crystal, which is
+already fitted. A cell is optional: with NTP configured, the box sets its
+clock from the network anyway.
+
 ## Before the radio
 
 With nothing connected to the radio:
@@ -108,6 +135,12 @@ With nothing connected to the radio:
 3. Flash a release (README, "Flashing a release"), and type `show` in the
    console. It reports the version you flashed, and that the radio does not
    answer.
+4. **Check that the crystal started.** In `show`, `load.clock_stage` reads
+   `0` and `load.sys_ck_hz` is not `64000000`. If the stage reads `4`, `X3`
+   did not start: look at the crystal's joints and `SB3`/`SB4`/`SB45`
+   before anything else.
+5. **If you fitted the cell:** switch off, wait a minute, and switch on again.
+   Straight after power-up, before NTP answers, `clock.source` reads `rtc`.
 
 The key and PKS lines have pull-ups on the board, so the radio stays in
 receive from power-on until the firmware runs, and after any reset.
@@ -182,6 +215,42 @@ the air; nothing about it has been measured yet. Its fab files are a record,
 not a ready order: there are no drill files, and the outline is `.gbr`. Build
 it from the KiCad project in `hardware/tp4_buffer/`, home-etched or with the
 fab files regenerated.
+
+### Building the buffer
+
+The board is 40 × 25 mm, two layers. Assemble it with
+`hardware/tp4_buffer/bom/ibom.html` open beside you. Its reference numbers
+overlap the shield's (`C5` is a different part on each board), so keep the
+two parts lists apart.
+
+| Ref | Part | Note |
+|---|---|---|
+| `Q1` | MMBFJ310, SOT-23 | the input follower; keep its gate lead to `J1` as short as possible |
+| `Q2` | BFR93A, SOT-23, Infineon `BFR93AE6327` | other vendors rate the same part number for less current |
+| `T1` | FT37-43 core, hand-wound, below | |
+| `R1` `R2` `R3` | 1 MΩ, 100 Ω, 220 Ω | 0805 |
+| `R4` `R5` `R6` | 4.7 kΩ, 1.5 kΩ, 4.7 Ω | 0805, the output stage's feedback |
+| `R7` `R8` | 82 Ω, 47 Ω | 0805 |
+| `C1` | 10 nF X7R | 0805 |
+| `C2` | 47 pF **C0G** | 0805; sets the low-pass corner, so not X7R |
+| `C3` `C4` `C5` `C7` `C8` `C9` | 100 nF X7R 50 V | 0805 |
+| `L1` | 470 nH | 0805 |
+| `L2` | 100 µH | 1210 |
+| `FB1` | ferrite bead | 0805 |
+| `J1` `J2` | Taiko Denki `TMP-J01X-V6` | `J1` from the radio's `TP4`, `J2` to the shield |
+
+**Winding `T1`.** It is not the same as the shield's transformer:
+
+- Use two enamelled wires, 0.3 mm (AWG 29), in **two colours** so you can
+  tell the ends apart. Twist them together at about 2–3 twists per cm; more
+  twist only adds length and capacitance.
+- Wind **14 turns** of the pair on an FT37-43 core, spread evenly round it.
+  Leave a gap of about 30° between the first and last turn, so that the
+  two ends do not sit side by side.
+- One end of the pair goes to pads 1 and 3, the other end to pads 2 and 4.
+  Pads 1 and 3 are the RF-cold ends.
+- **Check for shorts between the two wires before fitting it.** The enamel
+  is the only insulation between the 12 V feed and the 50 Ω output.
 
 ## The case
 
