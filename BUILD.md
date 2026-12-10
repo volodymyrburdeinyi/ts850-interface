@@ -116,6 +116,24 @@ real-time clock runs from the Nucleo's own 32.768 kHz crystal, which is
 already fitted. A cell is optional: with NTP configured, the box sets its
 clock from the network anyway.
 
+**The box calibrates that clock itself.** With `rtc-cal-auto` on (Config
+page), it compares the RTC with NTP over at least an hour and fits the drift
+by least squares from four or more readings. One late NTP reply cannot fool
+it, because the fit reports its own error. It writes a correction to the
+STM32's RTC calibration register only once that error is under 2 ppm. Then it
+stops: the error it corrects is the crystal's fixed offset, and the register
+is in the battery-backed domain, so the correction survives resets and
+reflashes. While it measures, it lets the clock drift rather than nudging it,
+so the time can be up to about half a second off for a few hours.
+`clear-rtc-cal` starts over.
+
+The author's 32 kHz crystal ran 28 ppm fast, enough to put the WSPR beacon
+outside its one-second window in about ten hours without the network. After
+calibration the remaining error is about 0.4 ppm, which by arithmetic is a
+month before the clock drifts a second. So with the cell fitted, a calibrated
+box can run the WSPR beacon off-grid, with no network. That month is
+calculated, not yet measured over a long run off the network.
+
 ## Before the radio
 
 With nothing connected to the radio:
