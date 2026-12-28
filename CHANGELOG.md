@@ -2,6 +2,65 @@
 
 What changed for the operator, per firmware release.
 
+## [Unreleased]
+
+## [1.2.0] — 2026-12-28
+
+### Added
+- **A web page served by the box**, on port 80 and on HTTPS 443 (a
+  self-signed certificate; `show` prints its fingerprint and Config, Network
+  makes a new key). No install and no password. One page session at a time; a phone gets
+  one column (not flown). Both ports can be switched off in Config, Network.
+  The microphone, noise reduction and the device pickers need HTTPS.
+- **Tuning on the page:** a mode row (LSB, USB, CW, AM, FM; CW twice gives
+  CW-R), band buttons with three places that remember the mode, quick memo
+  M.IN and MR, an editable VFO B with an A↔B swap and an A→B copy, Split,
+  RIT and XIT with CLR and an offset slider, filter buttons and two slope
+  sliders, S, SWR and ALC meters with a Meter button, a spot list with
+  Tune, and a CW panel with macros, F-keys and remembered calls.
+- **The scope:** spectrum, waterfall or both, with a CW pitch marker and a
+  CW pitch popover. Scope trails can be switched on in Settings, RX.
+  Double-click in any mode to retune, or drag the scope in steps of 100 Hz in
+  SSB, 50 Hz in CW, 1 kHz in AM.
+- **Receive audio:** LISTEN/STOP on the scope, volume and mute, SAM on a
+  second press of AM (both sidebands, upper or lower), a squelch for FM, and
+  a CW audio filter around your Pitch.
+- **Noise reduction:** four methods behind two buttons, `Off` and `NR1` to
+  `NR4`, each remembering its own level. NR3 (RNNoise) is for voice only;
+  NR4 is libspecbleach's adaptive noise reduction.
+- **Notch:** one button cycles OFF, AUTO and MANUAL, with a width slider;
+  the manual notch is drawn on the scope and dragged there.
+- **Transmit:** hold-to-talk by pointer, button or space bar, a microphone
+  switch, a mic gain slider and VOX. The page's microphone chain has a
+  high-pass, phase rotator, gate, tone, Leveler, clipper and limiter.
+- **A Tune button:** press to select the radio's TUNE mode, then PTT sends a
+  carrier of about 10 W for a tuner; press Tune again to return.
+- **A receive recorder:** Record and Stop, three qualities, the file saved to
+  Downloads and named in UTC with frequency and mode. Leaving the page while
+  recording asks first. If the link to the box is lost for 30 s, the recording
+  is stopped and saved.
+- **Device pickers** for the page's audio output and microphone.
+- **A Help tab** in Settings, in plain words.
+- **Around the page:** an error log with Copy, banners for lost connections,
+  blocks that fold, close and reorder, and Night and Day themes.
+- **FM-N and USB-D (digital) modes:**
+  - FM pressed twice gives FM-N, FM with the 455 filter at 6 kHz; the 8.83
+    filter row is disabled in FM.
+  - USB pressed twice gives USB-D, USB with the digital filter pair (8.83 at
+    2.7 kHz, 455 at 6 kHz). A mode change, from a client or the radio's front
+    panel, ends it; a filter change does not.
+  - While USB-D is set the page's microphone chain steps aside (not flown).
+  - WSJT-X sets it with Data/Pkt over TCI (`digu`), over the rigctl LAN server
+    (`PKTUSB`) and over the USB CAT port (`MDD;`), and the box reports it back.
+- **TCI:** RIT and XIT offsets, sensors, the METER button, CW-R as `cwl`.
+  `tx-audio` in Config picks TCI or USB as the transmit audio source.
+
+### Fixed
+- **WSJT-X over USB CAT** with Mode Data/Pkt no longer says "Radio mode not
+  ready" and transmits. Mode USB worked before.
+- **FM** no longer moves the 8.83 filter.
+- **WSJT-X** no longer reports "TCI failed to enable split".
+
 ## [1.1.0] — 2026-12-09
 
 ### Added

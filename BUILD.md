@@ -222,8 +222,8 @@ the radio's 5.6 kΩ tap resistor and rolls off the top bands, an estimated
 4 dB at 28 MHz for 2 cm and 7 dB for 5 cm. It turns the radio's high-impedance tap into a 50 Ω output
 for the shield's `J8`.
 
-**Power** comes from inside the radio: pin 8 of the hybrid IC next to the
-tap, the radio's receive 12 V. It is there only while the radio receives, so
+**Power** comes from inside the radio: pin 8 of `Z1` on the RF unit, the
+`AIP SW` hybrid (`X59-3900-001`) next to the tap, about 13 V. It is there only while the radio receives, so
 the buffer is off during transmit. (The buffer's design notes describe a
 phantom feed over the coax; the author's build does not use one, and the
 shield does not provide it.)
@@ -268,7 +268,7 @@ two parts lists apart.
 - One end of the pair goes to pads 1 and 3, the other end to pads 2 and 4.
   Pads 1 and 3 are the RF-cold ends.
 - **Check for shorts between the two wires before fitting it.** The enamel
-  is the only insulation between the 12 V feed and the 50 Ω output.
+  is the only insulation between the 13 V feed and the 50 Ω output.
 
 ## The case
 

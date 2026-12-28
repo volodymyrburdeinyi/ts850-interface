@@ -72,8 +72,8 @@ and check them with `sha256sum -c SHA256SUMS`. Then:
   that appears when the ST-LINK cable is plugged in. The board resets itself
   when the copy finishes.
 - **STM32CubeProgrammer:** open the `.hex` or `.elf`, then Download.
-- **openocd:** `openocd -f interface/stlink-dap.cfg -f target/stm32h7x.cfg
-  -c "program ts850-interface-vX.Y.Z.elf verify reset exit"`.
+- **openocd:** `openocd -f interface/stlink-dap.cfg -c "set DUAL_BANK 1"
+  -f target/stm32h7x.cfg -c "program ts850-interface-vX.Y.Z.elf verify reset exit"`.
 
 `show` on the console reports the version you flashed.
 
@@ -142,6 +142,18 @@ passband. Over TCI the label follows.
 **Split:** with WSJT-X's TCI build, set Settings → Radio → Split Operation to
 **Rig**. The box uses the radio's own split, so the dial stays put.
 
+## The web page
+
+Open `http://HOST/` or `https://HOST/` in a browser: tuning, the waterfall,
+receive audio with noise reduction, transmit, and a recorder, with nothing to
+install. The microphone, noise reduction and the audio device pickers need
+`https`. The certificate is the box's own, so the browser warns once; compare
+its SHA-256 fingerprint with the one `show` prints before accepting it.
+
+**The page has no password.** Anyone who can reach the box on your network can
+use it. Switch `web` and `https` off in Config → Network if that is not what
+you want.
+
 ## The console
 
 Every setting is on one console screen, the same on the ST-LINK serial port
@@ -160,7 +172,7 @@ the console's `:` line, settings included, except the password. It has no
 password of its own, so switch it off (`status`) if you don't use it.
 
 **Any network service can be switched off** in Config → Network: `console`,
-`tci`, `rigctl`, `status`, `cwdaemon` and `panadapter`. The setting
+`tci`, `rigctl`, `status`, `cwdaemon`, `panadapter`, `web` and `https`. The setting
 survives a reboot. Switching off the console from telnet asks first, since
 it ends your own session; the ST-LINK port can always switch it back on.
 
@@ -190,6 +202,7 @@ not yet corrected.
 
 **GPL-3.0-or-later**, text in `LICENSE`. Copyright © 2026 Volodymyr Burdeinyi.
 
-The firmware binaries include lwIP (BSD-3-Clause), TinyUSB (MIT) and
-STMicroelectronics register definitions (BSD-3-Clause); their notices are in
-`NOTICE`.
+The firmware binaries include third-party software, among it lwIP, TinyUSB,
+Mbed TLS, Lit, WDSP, libspecbleach, RNNoise and KissFFT; each licence is in
+`NOTICE`. The source of the WDSP WebAssembly modules is in
+[wdsp-wasm](https://github.com/volodymyrburdeinyi/wdsp-wasm).
