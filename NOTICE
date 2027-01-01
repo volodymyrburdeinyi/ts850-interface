@@ -3,7 +3,9 @@ Copyright (c) 2026 Volodymyr Burdeinyi
 Licensed under GPL-3.0-or-later; see LICENSE.
 The public repository holds the hardware and the documentation, not the source
 of the firmware or of the web page. The source of the WDSP WebAssembly modules
-is in https://github.com/volodymyrburdeinyi/wdsp-wasm, under the same release tag.
+is in https://github.com/volodymyrburdeinyi/wdsp-wasm, and that of the FT8/FT4
+module in https://github.com/volodymyrburdeinyi/ft8-wasm, both under the same
+release tag.
 
 The released firmware binaries contain the following third-party software,
 each under its own licence, reproduced below as those licences require.
@@ -422,7 +424,7 @@ ftx-for-linux (GPL-3.0-or-later), in the web page's FT8/FT4 module
 
 https://github.com/OK1BR/ftx-for-linux commit 90e0c67f000776c3b79497f840a4c965b0c350a8
 The licence text is in LICENSE. The module's own sources and build script are
-in source/ft8.
+in https://github.com/volodymyrburdeinyi/ft8-wasm, under the same release tag.
 
 The decoders are ported from WSJT-X, https://github.com/WSJTX/wsjtx
 WSJT-X is Copyright (C) 2001-2026 by Joe Taylor, K1JT, Bill Somerville,

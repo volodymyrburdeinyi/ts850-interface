@@ -262,6 +262,8 @@ not yet corrected.
 
 The firmware binaries include third-party software, among it lwIP, TinyUSB,
 Mbed TLS, Lit, WDSP, libspecbleach, RNNoise and KissFFT; each licence is in
-`NOTICE`. The source of the FT8/FT4 module is in `source/ft8`, and that of
-the WDSP WebAssembly modules in
-[wdsp-wasm](https://github.com/volodymyrburdeinyi/wdsp-wasm).
+`NOTICE`. The source of the FT8/FT4 module is in
+[ft8-wasm](https://github.com/volodymyrburdeinyi/ft8-wasm), and that of the
+WDSP WebAssembly modules in
+[wdsp-wasm](https://github.com/volodymyrburdeinyi/wdsp-wasm), under the same
+release tags.
