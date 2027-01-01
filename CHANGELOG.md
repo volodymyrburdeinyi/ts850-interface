@@ -4,6 +4,54 @@ What changed for the operator, per firmware release.
 
 ## [Unreleased]
 
+## [1.3.0] — 2027-01-01
+
+### Added
+- **FT8 and FT4 in the web page**, from the Digital button, with no PC program:
+  - decodes in the browser, with a Stations list and a This frequency list
+    that names each station's country;
+  - RX and TX offsets on the waterfall, which holds two periods;
+  - Generate messages, Enable TX and Stop TX, answering a station by itself
+    and giving up after 10 repeats;
+  - a TX level slider in dB, and station filters by continent and country.
+- **Wait&call** calls the DX station when it finishes, three calls at most.
+- **Fake It** keeps the transmit tone at 1500-2000 Hz by moving the dial, and
+  puts the dial back after, also after a reload.
+- **A QSO log** kept in the browser: Log QSO by hand or Auto log, ADIF import
+  and export. The country file is downloaded with one Update button.
+- **`ts850.local`**: the box answers to its name on the local network, and
+  sends it as its DHCP host name. The name and the reply can be changed in
+  Config, Network. Renaming and switching it off are not flown.
+- **Recordings survive a closed tab:** the browser keeps a copy while
+  recording and offers it back (not flown).
+- **A Reload button** when the box serves a newer page than the one open.
+- **My station** (call sign and grid) in Settings; Settings is marked yellow
+  until a call sign is set.
+
+### Changed
+- The Mic button is yellow while switching the microphone on is all PTT waits
+  for.
+- FT stations stay listed for a number of periods instead of minutes.
+- Enable TX turns yellow when there is a station to answer.
+- A digital over keeps running when the tab is hidden.
+- The digital TX level starts at 0 dB.
+- The 455 kHz filter row is refused while on the air.
+- A radio keyed by the hand mic now shows as on the air, in the page and to
+  TCI clients, and turns Enable TX off.
+- Mode, band and memory presses are refused while the page is keying. A press
+  during an FT over stops it and moves after the unkey.
+- A mode press for FT8 or FT4 tunes to the usual frequency.
+- The page's audio controls are hidden while the Digital panel is open.
+- The waterfall covers 50 dB and keeps its history when the span changes.
+
+### Fixed
+- RR73 is sent again when the DX station repeats its report because it missed
+  ours.
+- SAM keeps its dial through a dragged over, a dragged carrier and a memory
+  recall, and keys only where you are.
+- A transmit hold stays until the unkey is confirmed.
+- A silent TCI link is dropped and reconnected.
+
 ## [1.2.0] — 2026-12-28
 
 ### Added

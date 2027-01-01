@@ -22,7 +22,13 @@ keying over USB and Ethernet, and an SDR panadapter speaking openHPSDR
 Protocol 1 and TCI. Nothing needs a driver on Linux, macOS or Windows, and
 nothing sits between the box and your programs: no virtual audio cables, no
 virtual serial ports, no CAT splitter. A TCI client and the radio follow
-each other's dial on their own.
+each other's dial on their own. FM-N and USB-D (digital) modes are there
+too. The box can also be set to drive an IC-7410 instead of a TS-850, over
+CI-V; that is not tested.
+
+![The box in its printed case on top of the TS-850S, with the ACC and RF cables, the USB and Ethernet sockets facing out](images/box_in_case.jpg)
+
+Inside the case:
 
 ![The shield on the Nucleo-H743ZI2, with the radio cables, the RF coax and Ethernet connected](images/shield_on_nucleo.jpg)
 
@@ -37,7 +43,11 @@ release binaries, and the udev rules. How to build one is in
 | **ACC-1** (rear, DIN-6) | rig control (CAT), 4800 8N2, already at logic level |
 | **ACC-2** (rear, 13-pin) | receive audio, transmit audio, PTT; and on two spare pins, the CW key and the radio's 13.8 V to power the box |
 | **KEY** jack | CW keying, only if you skip the ACC-2 mod |
-| **TP4** (inside) | RF for the panadapter, through the `tp4_buffer` board |
+| **TP4** (inside) | RF for the panadapter, through `tp4_buffer`, a small second board ([`hardware/tp4_buffer/`](hardware/tp4_buffer/)) |
+
+Rig control, audio and PTT need no mod, and neither does CW through the KEY
+jack. Wires inside the radio are needed for the panadapter's power and for the
+single-cable setup below.
 
 **The recommended way is ACC-2 for everything:** two short wires inside the
 radio put the CW key line and the switched 13.8 V on ACC-2's unused pins.
@@ -75,7 +85,20 @@ and check them with `sha256sum -c SHA256SUMS`. Then:
 - **openocd:** `openocd -f interface/stlink-dap.cfg -c "set DUAL_BANK 1"
   -f target/stm32h7x.cfg -c "program ts850-interface-vX.Y.Z.elf verify reset exit"`.
 
-`show` on the console reports the version you flashed.
+`show` on the console reports the version you flashed. What changed in each
+release is in [CHANGELOG.md](CHANGELOG.md).
+
+## The status LED
+
+LD1 on the Nucleo, or an LED wired in parallel at the box edge:
+
+| LED | Meaning |
+|---|---|
+| flicker | starting |
+| steady | transmitting |
+| a flash every 2 s | the radio doesn't answer |
+| two gaps a second | no network |
+| one gap a second | all is well |
 
 ## Setting up a PC
 
@@ -106,8 +129,18 @@ macOS and Windows need nothing; on macOS the ports are `/dev/cu.usbmodem*`.
 
 ### Finding it on the network
 
-It takes an address by DHCP, so the address can move. Find it by its MAC
-rather than a remembered address:
+The box answers as `ts850.local` on your local network (mDNS), and sends
+`ts850` as its DHCP host name. If another device already has the name, the box
+takes `ts850-XXXX.local`, XXXX being the last two bytes of its MAC in hex;
+`show` on the console tells which. To rename it, `set hostname <name>`: 1-15
+letters, digits or `-`, starting with a letter and not ending with `-`. To stop
+it answering, `set svc-mdns off`. Both are also rows in Config → Network (`hostname`, `mdns`).
+
+The name does not work over a VPN, from another subnet or over the internet.
+So far it is tested only from a Mac: Windows 10/11 and Linux with avahi should
+work but are untested, and Android is unreliable. Where it fails, use the
+address. It comes by DHCP, so it can move. Find it by the box's MAC rather
+than a remembered address:
 
 ```sh
 arp -a | grep -i <the box's MAC>
@@ -118,6 +151,8 @@ Or give it a fixed address on the console: Config, `dhcp` off, `net-ip`.
 
 ### What to point each client at
 
+`HOST` is `ts850.local` or the box's address.
+
 | Client | Setting |
 |---|---|
 | WSJT-X, TCI build | Rig **TCI**, `HOST:40001` |
@@ -125,7 +160,7 @@ Or give it a fixed address on the console: Config, `dhcp` off, `net-ip`.
 | fldigi over USB | `/dev/ts850-cat`, 4800 8N2 |
 | CW from a logger | WinKeyer on `/dev/ts850-winkeyer`, or cwdaemon on UDP 6789 |
 | Panadapter | openHPSDR Protocol 1, UDP 1024 |
-| Audio | the `TS-850 Audio` USB sound card |
+| Audio | the `TS-850 Audio` USB sound card, or over TCI with a TCI client |
 
 **Tested with:** WSJT-X (Hamlib, and TCI in 3.3.0-beta11; other versions'
 TCI struggled with transmit audio), fldigi (the USB sound card and the
@@ -144,15 +179,33 @@ passband. Over TCI the label follows.
 
 ## The web page
 
-Open `http://HOST/` or `https://HOST/` in a browser: tuning, the waterfall,
-receive audio with noise reduction, transmit, and a recorder, with nothing to
-install. The microphone, noise reduction and the audio device pickers need
-`https`. The certificate is the box's own, so the browser warns once; compare
-its SHA-256 fingerprint with the one `show` prints before accepting it.
+**The page is off by default and has no password.** Switch `web` and `https`
+on in Config → Network. Once on, anyone who can reach the box on your network
+can use it.
 
-**The page has no password.** Anyone who can reach the box on your network can
-use it. Switch `web` and `https` off in Config → Network if that is not what
-you want.
+Open `http://ts850.local/` or `https://ts850.local/` in a browser. There is
+nothing to install.
+
+![The web page while transmitting on 20 m in USB-D: VFO A with power and SWR meters, VFO B with split and RIT, mode and band rows, and the audio waterfall with the filter buttons](images/web_page.png)
+
+- **Tuning:** modes, bands with three remembered places each, quick memo,
+  VFO B, Split, RIT and XIT, filter and slope controls, S, SWR and ALC meters,
+  a spot list and a CW panel with macros.
+- **Scope:** audio spectrum, waterfall or both; double-click or drag to retune.
+- **Receive audio:** volume, SAM, FM squelch, a CW filter, four kinds of noise
+  reduction and an auto or manual notch.
+- **Transmit:** hold-to-talk by pointer or space bar, VOX, a microphone chain
+  from gate to limiter, and a Tune button that sends about 10 W for a tuner.
+- **FT8 and FT4:** decode, answer and log in the page, with ADIF export.
+- **Recorder:** receive audio saved to Downloads, named with UTC time,
+  frequency and mode.
+- **Layout:** blocks fold, close and reorder; Night and Day themes; a Help tab.
+
+The microphone, noise reduction and the audio device pickers need `https`. The
+certificate is the box's own, so the browser warns once; compare its SHA-256
+fingerprint with the one `show` prints before accepting it. It names both the
+address and `<name>.local`, and after a rename the browser warns again. One
+page session runs at a time.
 
 ## The console
 
@@ -197,6 +250,11 @@ not yet corrected.
   and the [QRZ.UA forum](https://www.qrzua.club/), explaining every choice:
   the cause, the technical reason, the result to expect. That has gathered a
   Ukrainian community of people who love building electronics.
+- **UT5NR**, for sharing the contest setup that inspired this project.
+- **Joe Taylor, K1JT, and the [WSJT-X](https://github.com/WSJTX/wsjtx)
+  team**, and **OK1BR**, whose
+  [ftx-for-linux](https://github.com/OK1BR/ftx-for-linux) port of their FT8
+  and FT4 decoders the web page runs.
 
 ## Licence
 
@@ -204,5 +262,6 @@ not yet corrected.
 
 The firmware binaries include third-party software, among it lwIP, TinyUSB,
 Mbed TLS, Lit, WDSP, libspecbleach, RNNoise and KissFFT; each licence is in
-`NOTICE`. The source of the WDSP WebAssembly modules is in
+`NOTICE`. The source of the FT8/FT4 module is in `source/ft8`, and that of
+the WDSP WebAssembly modules in
 [wdsp-wasm](https://github.com/volodymyrburdeinyi/wdsp-wasm).
